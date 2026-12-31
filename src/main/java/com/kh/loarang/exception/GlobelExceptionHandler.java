@@ -16,4 +16,9 @@ public class GlobelExceptionHandler {
 	public ResponseEntity<ErrorResponse> handleDuplicateId(DuplicateIdException e) {
 		return ResponseEntity.badRequest().body(new ErrorResponse(400, e.getMessage(), null));
 	}
+	
+	@ExceptionHandler(FailInsertMemberException.class)
+	public ResponseEntity<ErrorResponse> handleFailInsertMember(FailInsertMemberException e) {
+		return ResponseEntity.badRequest().body(new ErrorResponse(400, e.getMessage(), null));
+	}
 }

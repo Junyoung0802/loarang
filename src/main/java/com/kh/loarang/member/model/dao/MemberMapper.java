@@ -9,9 +9,9 @@ import com.kh.loarang.member.model.vo.Member;
 @Mapper
 public interface MemberMapper {
 
-	@Insert("INSERT INTO LOAR_MEMBER(MEMBER_ID, MEMBER_PWD, MEMBER_NICKNAME) VALUES(#{memberId}, #{memberPwd}, #{memberNickname})")
+	@Insert("INSERT INTO LOAR_MEMBER(MEMBER_NO, MEMBER_ID, MEMBER_PWD, MEMBER_NICKNAME) VALUES(SEQ_LOAR_MNO.NEXTVAL, #{memberId}, #{memberPwd}, #{memberNickname})")
 	int insertMember(Member member);
 	
-	@Select("SELECT COUNT(*) FROM LOAR_MEMBER WHERE MEMBER_ID = #{memberId} AND STATUS = 'N'")
+	@Select("SELECT COUNT(*) FROM LOAR_MEMBER WHERE MEMBER_ID = #{memberId}")
 	int countByMemberId(String memberId);
 }

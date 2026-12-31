@@ -8,7 +8,7 @@ spring:
     password: oracle
 
 server:
-  port: 8009
+  port: 8000
 
 mybatis:
   configuration:
