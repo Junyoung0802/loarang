@@ -11,6 +11,11 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @RestControllerAdvice
 public class GlobelExceptionHandler {
+	
+	@ExceptionHandler(CustomAuthenticationException.class)
+	public ResponseEntity<ErrorResponse> handleAuthenticationError(CustomAuthenticationException e) {
+		return ResponseEntity.status(401).body(new ErrorResponse(401, e.getMessage(), null));
+	}
 
 	@ExceptionHandler(DuplicateIdException.class)
 	public ResponseEntity<ErrorResponse> handleDuplicateId(DuplicateIdException e) {

@@ -1,11 +1,20 @@
 spring:
   application:
-    name: study
+    name: loarang
   datasource:
     url: jdbc:oracle:thin:@localhost:1521/XEPDB1
     driver-class-name: oracle.jdbc.driver.OracleDriver
     username: HOSPITAL
     password: oracle
+  mvc:
+    static-path-pattern: /uploads/**
+  web:
+    resources:
+      static-locations: file:uploads/
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
 
 server:
   port: 8000
@@ -15,3 +24,6 @@ mybatis:
     jdbc-type-for-null: NULL
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: s7XFDmQo5rQ7b0e8hULzszHPHT4tDFVnTfuMAIYUQCc=

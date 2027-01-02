@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kh.loarang.auth.model.dto.LoginRequestDto;
+import com.kh.loarang.auth.model.dto.LoginResponseDto;
 import com.kh.loarang.auth.model.service.AuthService;
 
 import jakarta.validation.Valid;
@@ -22,11 +23,11 @@ public class AuthController {
 	private final AuthService authService;
 	
 	@PostMapping("/login")
-	public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDto lrd) {
+	public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto lrd) {
 		
-		authService.login(lrd);
+		LoginResponseDto res = authService.login(lrd);
 		
-		return ResponseEntity.ok(null);
+		return ResponseEntity.ok(res);
 	}
 
 }

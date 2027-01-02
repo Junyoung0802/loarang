@@ -26,11 +26,14 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		
-		Member user = authMapper.loadUser(username);
+		Member user = authMapper.loadUser(username)
+					.orElseThrow(() -> new UsernameNotFoundException("존재하지 않는 회원입니다."));
 		
+		/*
 		if(user == null) {
 			throw new UsernameNotFoundException("유저 이름을 찾지못하였습니다.");
 		}
+		*/
 		String role = "ROLE_USER";
 		GrantedAuthority authority = new SimpleGrantedAuthority(role);
 		

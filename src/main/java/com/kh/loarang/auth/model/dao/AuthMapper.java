@@ -1,5 +1,7 @@
 package com.kh.loarang.auth.model.dao;
 
+import java.util.Optional;
+
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -20,5 +22,5 @@ public interface AuthMapper {
 				 WHERE
 				       MEMBER_ID = #{username}
 			""")
-	Member loadUser(String username);
+	Optional<Member> loadUser(String username);
 }
